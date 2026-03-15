@@ -1,0 +1,62 @@
+{
+  "budgets": [
+    {
+      "limitAmount": 5000,
+      "category": "Food & Dining"
+    },
+    {
+      "limitAmount": 1000,
+      "category": "Transportation"
+    }
+  ],
+  "transactions": [
+    {
+      "date": "2026-03-15",
+      "amount": 250,
+      "description": "LunchLunch",
+      "id": "9144a9a5-45b4-4fb5-85a2-0263b53bacbc",
+      "type": "expense",
+      "category": "Food & Dining"
+    },
+    {
+      "date": "2026-03-15",
+      "amount": 50000,
+      "description": "Monthly SalaryMonthly Salary",
+      "id": "e9a6178a-7a17-474c-82f3-819f1af5731a",
+      "type": "income",
+      "category": "Salary"
+    },
+    {
+      "date": "2026-03-16",
+      "amount": 500,
+      "description": "underwear",
+      "id": "0c213966-6cc9-4b74-9ca4-eeb97b2f66b5",
+      "type": "expense",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-03-16",
+      "amount": 6000,
+      "description": "",
+      "id": "a3e3c553-c383-4d1c-a8c9-d2d3170a7ea0",
+      "type": "income",
+      "category": "Food & Dining"
+    },
+    {
+      "date": "2026-03-16",
+      "amount": 700,
+      "description": "",
+      "id": "f3f4e57e-34cd-42d8-aac9-29827f8884a9",
+      "type": "expense",
+      "category": "Food & Dining"
+    },
+    {
+      "date": "2026-03-16",
+      "amount": 50000,
+      "description": "",
+      "id": "516bb923-773b-4957-8658-d69e75ceda9c",
+      "type": "income",
+      "category": "Savings & Investments"
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinanceFlow — Personal Finance Tracker</title>
+    <meta name="description" content="Track your income, expenses, budgets, and financial goals with FinanceFlow — your personal finance dashboard." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">₹</div>
+                <span class="logo-text">FinanceFlow</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">&#10005;</button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard" id="nav-dashboard">
+                <span class="nav-icon">📊</span><span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="transactions" id="nav-transactions">
+                <span class="nav-icon">💳</span><span>Transactions</span>
+            </a>
+            <a href="#" class="nav-item" data-section="budgets" id="nav-budgets">
+                <span class="nav-icon">🎯</span><span>Budgets</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="avatar">A</div>
+                <div>
+                    <div class="user-name">My Finances</div>
+                    <div class="user-sub">Personal Account</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+            <div class="topbar-title" id="topbarTitle">Dashboard</div>
+            <div class="topbar-actions">
+                <button class="btn btn-primary" id="addTransactionBtn">+ Add Transaction</button>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <main class="content">
+
+            <!-- ===== DASHBOARD ===== -->
+            <section class="section active" id="section-dashboard">
+                <div class="section-header">
+                    <h1>Overview</h1>
+                    <p class="section-sub" id="dashboardDate"></p>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="cards-grid">
+                    <div class="card card-balance">
+                        <div class="card-label">Net Balance</div>
+                        <div class="card-value" id="cardBalance">₹0</div>
+                        <div class="card-icon">💰</div>
+                    </div>
+                    <div class="card card-income">
+                        <div class="card-label">Total Income</div>
+                        <div class="card-value" id="cardIncome">₹0</div>
+                        <div class="card-icon">📈</div>
+                    </div>
+                    <div class="card card-expense">
+                        <div class="card-label">Total Expenses</div>
+                        <div class="card-value" id="cardExpense">₹0</div>
+                        <div class="card-icon">📉</div>
+                    </div>
+                    <div class="card card-savings">
+                        <div class="card-label">Savings Rate</div>
+                        <div class="card-value" id="cardSavings">0%</div>
+                        <div class="card-icon">🏦</div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <h2>Expense by Category</h2>
+                        </div>
+                        <div class="chart-container donut-container">
+                            <canvas id="donutChart"></canvas>
+                            <div class="donut-center" id="donutCenter">
+                                <div class="donut-total" id="donutTotal">₹0</div>
+                                <div class="donut-label">Total</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-card chart-card-wide">
+                        <div class="chart-card-header">
+                            <h2>Monthly Trends</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="recent-section">
+                    <div class="section-row-header">
+                        <h2>Recent Transactions</h2>
+                        <a href="#" class="link" id="viewAllLink">View All →</a>
+                    </div>
+                    <div class="transaction-list" id="recentTransactionList">
+                        <div class="empty-state" id="recentEmpty">
+                            <div class="empty-icon">🧾</div>
+                            <p>No transactions yet. Add your first one!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TRANSACTIONS ===== -->
+            <section class="section" id="section-transactions">
+                <div class="section-header">
+                    <h1>Transactions</h1>
+                    <p class="section-sub">Manage all your income and expenses</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-bar">
+                    <input type="text" id="searchInput" class="filter-input" placeholder="🔍  Search transactions..." />
+                    <select id="filterType" class="filter-select">
+                        <option value="">All Types</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                    <select id="filterCategory" class="filter-select">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+
+                <div class="transaction-list" id="fullTransactionList">
+                    <div class="empty-state" id="fullEmpty">
+                        <div class="empty-icon">🧾</div>
+                        <p>No transactions found.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== BUDGETS ===== -->
+            <section class="section" id="section-budgets">
+                <div class="section-header">
+                    <h1>Budgets</h1>
+                    <p class="section-sub">Set spending limits per category</p>
+                </div>
+                <div class="budget-actions">
+                    <button class="btn btn-primary" id="addBudgetBtn">+ Set Budget</button>
+                </div>
+                <div class="budgets-grid" id="budgetsGrid">
+                    <div class="empty-state" id="budgetsEmpty">
+                        <div class="empty-icon">🎯</div>
+                        <p>No budgets set. Create one to track spending!</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== MODAL: Add/Edit Transaction ===== -->
+    <div class="modal-overlay" id="transactionModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Transaction</h2>
+                <button class="modal-close" id="modalClose">✕</button>
+            </div>
+            <form class="modal-form" id="transactionForm">
+                <input type="hidden" id="txId" />
+
+                <div class="form-group">
+                    <label>Type</label>
+                    <div class="type-toggle">
+                        <button type="button" class="type-btn active" data-type="expense" id="btnExpense">💸 Expense</button>
+                        <button type="button" class="type-btn" data-type="income" id="btnIncome">💰 Income</button>
+                    </div>
+                    <input type="hidden" id="txType" value="expense" />
+                </div>
+
+                <div class="form-group">
+                    <label for="txAmount">Amount (₹)</label>
+                    <input type="number" id="txAmount" step="0.01" min="0" placeholder="0.00" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="txCategory">Category</label>
+                    <select id="txCategory" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="txDescription">Description</label>
+                    <input type="text" id="txDescription" placeholder="What was this for?" />
+                </div>
+
+                <div class="form-group">
+                    <label for="txDate">Date</label>
+                    <input type="date" id="txDate" required />
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-ghost" id="modalCancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="modalSave">Save Transaction</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== MODAL: Add Budget ===== -->
+    <div class="modal-overlay" id="budgetModal">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2>Set Budget</h2>
+                <button class="modal-close" id="budgetModalClose">✕</button>
+            </div>
+            <form class="modal-form" id="budgetForm">
+                <div class="form-group">
+                    <label for="budgetCategory">Category</label>
+                    <select id="budgetCategory" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="budgetLimit">Monthly Limit (₹)</label>
+                    <input type="number" id="budgetLimit" step="0.01" min="0" placeholder="0.00" required />
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-ghost" id="budgetModalCancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Budget</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
